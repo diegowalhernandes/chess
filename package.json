@@ -1,0 +1,20 @@
+{
+  "name": "chess",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c green,cyan \"npm run dev -w @chess/server\" \"npm run dev -w @chess/web\"",
+    "dev:web": "npm run dev -w @chess/web",
+    "dev:server": "npm run dev -w @chess/server",
+    "check": "npm run check -w @chess/shared && npm run check -w @chess/server && npm run check -w @chess/web && tsx scripts/check-rules.ts",
+    "test:rules": "tsx scripts/check-rules.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

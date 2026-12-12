@@ -1,0 +1,14 @@
+{
+  "name": "@chess/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "chessops": "^0.15.2"
+  }
+}

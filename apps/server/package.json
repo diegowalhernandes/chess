@@ -1,0 +1,20 @@
+{
+  "name": "@chess/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --include ../../packages/shared/src src/index.ts",
+    "start": "tsx src/index.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@chess/shared": "*",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/ws": "^8",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

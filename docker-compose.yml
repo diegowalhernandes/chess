@@ -1,0 +1,21 @@
+# Postgres e Redis ficam prontos para contas, rating e salas em mais de um processo.
+# As partidas deste esqueleto ainda rodam em memória no servidor de jogo.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: chess
+      POSTGRES_DB: chess
+    ports:
+      - "5432:5432"
+    volumes:
+      - chess-pg:/var/lib/postgresql/data
+      - ./infra/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+volumes:
+  chess-pg:
