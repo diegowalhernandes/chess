@@ -57,7 +57,7 @@ nav a { color: var(--muted); }
 nav a:hover { color: var(--text); }
 
 .home {
-  width: min(980px, calc(100% - 32px));
+  width: min(1120px, calc(100% - 32px));
   margin: 8vh auto 0;
 }
 
@@ -69,7 +69,7 @@ nav a:hover { color: var(--text); }
 
 .lede { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }
 
-.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
 .choice {
   display: flex;
@@ -304,6 +304,103 @@ input {
 .boot, .invite { margin: 0; }
 
 .stack { display: flex; flex-direction: column; gap: 10px; }
+
+.catalog {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto 48px;
+}
+
+.catalog h1, .side h1 { margin: 0; font-size: 1.7rem; }
+
+.group { margin-top: 28px; }
+
+.group h2 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+  padding: 14px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+
+.stage-card small { color: var(--muted); }
+
+.stage-card.done { outline: 1px solid var(--green); }
+
+.stage-card.locked { opacity: 0.45; }
+
+a.stage-card:hover { background: #302e2b; }
+
+.dots { display: flex; gap: 6px; }
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.dots span.on { background: var(--green); }
+
+.dots span.now { background: var(--green-2); }
+
+.goal { margin: 0; font-size: 1.25rem; font-weight: 750; }
+
+.goal-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.goal-star {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-star svg { width: 68%; height: 68%; overflow: visible; }
+
+.goal-star polygon {
+  fill: #f6c431;
+  stroke: #6d4a00;
+  stroke-width: 4;
+}
+
+.goal-star.red, .goal-star.blue { align-items: flex-start; justify-content: flex-end; }
+
+.goal-star.red svg, .goal-star.blue svg { width: 46%; height: 46%; margin: 8% 8% 0 0; }
+
+.goal-star.red polygon { fill: #ef7d7d; stroke: #6e2424; }
+
+.goal-star.blue polygon { fill: #8ebfff; stroke: #1d3f73; }
+
+.lesson-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14%;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .choices { grid-template-columns: 1fr 1fr; }
+}
 
 @media (max-width: 900px) {
   .choices, .play { display: flex; flex-direction: column; }

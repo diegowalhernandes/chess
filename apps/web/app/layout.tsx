@@ -7,7 +7,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Xadrez',
-  description: 'Partidas contra o computador, locais e online, com relógio e lances válidos.',
+  description: 'Lições de xadrez e partidas contra o computador, locais e online.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Xadrez
             </Link>
             <nav>
+              <Link href="/aprender">Aprender</Link>
               <Link href="/computador">Computador</Link>
               <Link href="/local">Local</Link>
               <Link href="/online">Online</Link>

@@ -21,6 +21,8 @@ const roleName: Record<Role, string> = {
   n: 'Cavalo',
 };
 
+type Mark = { orig: string; brush?: string };
+
 type Props = {
   fen: string;
   orientation: Color;
@@ -30,6 +32,8 @@ type Props = {
   canMove: boolean;
   nonce: number;
   onMove: (uci: string) => void;
+  dests?: Map<string, string[]>;
+  marks?: Mark[];
 };
 
 export const ChessBoard = memo(function ChessBoard({
@@ -41,6 +45,8 @@ export const ChessBoard = memo(function ChessBoard({
   canMove,
   nonce,
   onMove,
+  dests,
+  marks,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const groundRef = useRef<Api | null>(null);
@@ -109,11 +115,24 @@ export const ChessBoard = memo(function ChessBoard({
       movable: {
         free: false,
         color: canMove ? turnColor : undefined,
-        dests: canMove ? legalDests(fen) : new Map(),
+        dests: canMove ? (dests ?? legalDests(fen)) : new Map(),
         showDests: true,
       },
+      ...(marks
+        ? {
+            drawable: {
+              enabled: true,
+              visible: true,
+              autoShapes: marks.map((mark) => ({
+                orig: mark.orig as Key,
+                brush: mark.brush ?? 'green',
+                below: true,
+              })),
+            },
+          }
+        : {}),
     });
-  }, [fen, orientation, turnColor, lastMove, check, canMove, nonce, pending]);
+  }, [fen, orientation, turnColor, lastMove, check, canMove, nonce, pending, dests, marks]);
 
   useEffect(() => {
     if (!pending) return;
