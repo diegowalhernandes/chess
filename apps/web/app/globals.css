@@ -57,7 +57,7 @@ nav a { color: var(--muted); }
 nav a:hover { color: var(--text); }
 
 .home {
-  width: min(760px, calc(100% - 32px));
+  width: min(980px, calc(100% - 32px));
   margin: 8vh auto 0;
 }
 
@@ -69,7 +69,7 @@ nav a:hover { color: var(--text); }
 
 .lede { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }
 
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
 .choice {
   display: flex;
@@ -134,6 +134,15 @@ nav a:hover { color: var(--text); }
   padding: 6px 12px;
   border-radius: 6px;
   background: var(--clock);
+  color: #c8c4bc;
+}
+
+.seat {
+  margin: 0;
+  min-height: 28px;
+  padding: 0 4px;
+  font-size: 0.92rem;
+  font-weight: 650;
   color: #c8c4bc;
 }
 
@@ -298,7 +307,7 @@ input {
 
 @media (max-width: 900px) {
   .choices, .play { display: flex; flex-direction: column; }
-  .choices { display: grid; }
+  .choices { display: grid; grid-template-columns: 1fr; }
   .side { width: min(100%, 560px); max-height: none; }
   .board-col, .side { width: 100%; }
   .home { margin-top: 6vh; }

@@ -24,7 +24,7 @@ export function GameView({ game, serverNow, orientation, names, canMove, nonce, 
   return (
     <div className="play">
       <div className="board-col">
-        {game.timed && (
+        {game.timed ? (
           <Clock
             label={names[top]}
             baseMs={top === 'white' ? game.whiteMs : game.blackMs}
@@ -33,6 +33,8 @@ export function GameView({ game, serverNow, orientation, names, canMove, nonce, 
             serverNow={serverNow}
             active={game.status === 'playing' && game.turn === top}
           />
+        ) : (
+          <p className="seat">{names[top]}</p>
         )}
         <div className="board-frame">
           <ChessBoard
@@ -51,7 +53,7 @@ export function GameView({ game, serverNow, orientation, names, canMove, nonce, 
             </div>
           )}
         </div>
-        {game.timed && (
+        {game.timed ? (
           <Clock
             label={names[orientation]}
             baseMs={orientation === 'white' ? game.whiteMs : game.blackMs}
@@ -60,6 +62,8 @@ export function GameView({ game, serverNow, orientation, names, canMove, nonce, 
             serverNow={serverNow}
             active={game.status === 'playing' && game.turn === orientation}
           />
+        ) : (
+          <p className="seat">{names[orientation]}</p>
         )}
       </div>
       <aside className="side">
